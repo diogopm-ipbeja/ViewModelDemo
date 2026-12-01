@@ -13,15 +13,18 @@ import pt.ipbeja.viewmodeldemo.databinding.FormStep3FragmentBinding
 
 class FormStep3Fragment : Fragment() {
 
-    private lateinit var binding: FormStep3FragmentBinding
+    // The view (and its binding) can be destroyed while the fragment lives on (e.g. on the back stack),
+    // so we clear the reference in onDestroyView to avoid leaking the old views.
+    private var _binding: FormStep3FragmentBinding? = null
+    private val binding get() = _binding!!
 
     private val viewModel: FormViewModel by navGraphViewModels(R.id.formGraph)
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ) = FormStep3FragmentBinding.inflate(inflater).let {
-        this.binding = it
+    ) = FormStep3FragmentBinding.inflate(inflater, container, false).let {
+        _binding = it
         it.root
     }
 
@@ -34,5 +37,10 @@ class FormStep3Fragment : Fragment() {
         binding.finish.setOnClickListener {
             findNavController().popBackStack(R.id.mainFragment, false)
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

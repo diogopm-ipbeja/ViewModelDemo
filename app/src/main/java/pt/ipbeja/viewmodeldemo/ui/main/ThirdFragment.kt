@@ -12,7 +12,10 @@ import pt.ipbeja.viewmodeldemo.databinding.ThirdFragmentBinding
 class ThirdFragment : Fragment() {
 
 
-    private lateinit var binding: ThirdFragmentBinding
+    // The view (and its binding) can be destroyed while the fragment lives on (e.g. on the back stack),
+    // so we clear the reference in onDestroyView to avoid leaking the old views.
+    private var _binding: ThirdFragmentBinding? = null
+    private val binding get() = _binding!!
     private val fragmentScopedViewModel: FragmentScopedViewModel by viewModels()
     private val activityScopedViewModel: ActivityScopedViewModel by activityViewModels()
 
@@ -24,9 +27,9 @@ class ThirdFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ) = ThirdFragmentBinding.inflate(inflater).let {
+    ) = ThirdFragmentBinding.inflate(inflater, container, false).let {
         Log.i("ThirdFragment", "onCreateView")
-        this.binding = it
+        _binding = it
         it.root
     }
 
@@ -44,6 +47,7 @@ class ThirdFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        _binding = null
         Log.i("ThirdFragment", "onDestroyView")
     }
 

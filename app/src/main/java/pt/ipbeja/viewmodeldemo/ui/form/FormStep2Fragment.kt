@@ -14,15 +14,18 @@ import java.time.LocalDate
 
 class FormStep2Fragment : Fragment() {
 
-    private lateinit var binding: FormStep2FragmentBinding
+    // The view (and its binding) can be destroyed while the fragment lives on (e.g. on the back stack),
+    // so we clear the reference in onDestroyView to avoid leaking the old views.
+    private var _binding: FormStep2FragmentBinding? = null
+    private val binding get() = _binding!!
 
     private val viewModel: FormViewModel by navGraphViewModels(R.id.formGraph)
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ) = FormStep2FragmentBinding.inflate(inflater).let {
-        this.binding = it
+    ) = FormStep2FragmentBinding.inflate(inflater, container, false).let {
+        _binding = it
         it.root
     }
 
@@ -54,4 +57,9 @@ class FormStep2Fragment : Fragment() {
     }
 
 
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }

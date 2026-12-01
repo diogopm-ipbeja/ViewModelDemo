@@ -14,8 +14,19 @@ class FormViewModel(private val stateHandle: SavedStateHandle) : ViewModel() {
     // Ou aceder diretamente usando o nome do argumento
     private val myArg = stateHandle.get<Int>("someArg")
 
-    var name: String? = null
-    var dateOfBirth: LocalDate? = null
+    // Guardamos os dados no stateHandle (e não em campos normais) para que sobrevivam
+    // também à morte do processo, e não apenas a rotações do ecrã.
+    var name: String?
+        get() = stateHandle["name"]
+        set(value) {
+            stateHandle["name"] = value
+        }
+
+    var dateOfBirth: LocalDate?
+        get() = stateHandle["dateOfBirth"]
+        set(value) {
+            stateHandle["dateOfBirth"] = value
+        }
 
     init {
         Log.i(
@@ -25,12 +36,13 @@ class FormViewModel(private val stateHandle: SavedStateHandle) : ViewModel() {
     }
 
     override fun toString(): String {
-        return "name: $name | dob: $dateOfBirth"
+        // super.toString() inclui o identificador do objeto (ex: FormViewModel@1a2b3c),
+        // o que permite ver nos logs se é a mesma instância
+        return "${super.toString()} (name: $name | dob: $dateOfBirth)"
     }
 
     override fun onCleared() {
         Log.i("FormViewModel", "DESTROYED!")
-        super.onCleared()
     }
 
 }

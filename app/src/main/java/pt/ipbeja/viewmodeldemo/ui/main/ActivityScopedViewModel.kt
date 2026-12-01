@@ -1,10 +1,9 @@
 package pt.ipbeja.viewmodeldemo.ui.main
 
-import android.app.Application
 import android.util.Log
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 
-class ActivityScopedViewModel(app: Application) : AndroidViewModel(app) {
+class ActivityScopedViewModel : ViewModel() {
 
     var counter = 0
 
@@ -18,7 +17,6 @@ class ActivityScopedViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         Log.i("ActivityScopedViewModel", "DESTROYED!")
-        super.onCleared()
     }
 
 }

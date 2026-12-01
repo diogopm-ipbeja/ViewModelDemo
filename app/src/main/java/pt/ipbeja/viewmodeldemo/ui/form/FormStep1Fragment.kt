@@ -16,7 +16,10 @@ import pt.ipbeja.viewmodeldemo.databinding.FormStep1FragmentBinding
 
 class FormStep1Fragment : Fragment() {
 
-    private lateinit var binding: FormStep1FragmentBinding
+    // The view (and its binding) can be destroyed while the fragment lives on (e.g. on the back stack),
+    // so we clear the reference in onDestroyView to avoid leaking the old views.
+    private var _binding: FormStep1FragmentBinding? = null
+    private val binding get() = _binding!!
 
     private val args by navArgs<FormStep1FragmentArgs>()
 
@@ -26,14 +29,14 @@ class FormStep1Fragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ) = FormStep1FragmentBinding.inflate(inflater).let {
-        this.binding = it
+    ) = FormStep1FragmentBinding.inflate(inflater, container, false).let {
+        _binding = it
         it.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
-        Log.i("FormStep1Fragment", "NavGraph-scoped ViewModel => $viewModel")
+        Log.i("FormStep1Fragment", "NavGraph-scoped ViewModel => $viewModel | navArgs: ${args.someArg}")
 
         binding.nameInput.addTextChangedListener {
             viewModel.name = it?.toString()
@@ -51,4 +54,9 @@ class FormStep1Fragment : Fragment() {
         }
     }
 
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }

@@ -12,13 +12,16 @@ import kotlin.random.Random
 class MainFragment : Fragment() {
 
 
-    private lateinit var binding: MainFragmentBinding
+    // The view (and its binding) can be destroyed while the fragment lives on (e.g. on the back stack),
+    // so we clear the reference in onDestroyView to avoid leaking the old views.
+    private var _binding: MainFragmentBinding? = null
+    private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ) = MainFragmentBinding.inflate(inflater).let {
-        this.binding = it
+    ) = MainFragmentBinding.inflate(inflater, container, false).let {
+        _binding = it
         it.root
     }
 
@@ -37,4 +40,9 @@ class MainFragment : Fragment() {
         )
     }
 
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }
